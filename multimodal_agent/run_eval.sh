@@ -16,11 +16,11 @@
 #   --workers N  - judge concurrency (default: 20)
 #
 # Required env vars for the GPT-4o judge:
-#   JUDGE_API_BASE_URL / JUDGE_APP_ID / JUDGE_API_KEY (see eval_with_gpt4o.py)
+#   JUDGE_API_BASE_URL / JUDGE_APP_ID / JUDGE_API_KEY (see evaluate.py)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-EVAL_SCRIPT="${SCRIPT_DIR}/eval_with_gpt4o.py"
+EVAL_SCRIPT="${SCRIPT_DIR}/evaluate.py"
 
 LIMIT=${LIMIT:-0}
 WORKERS=${WORKERS:-20}

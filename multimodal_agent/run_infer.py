@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified entrypoint for OpenSearch-VL inference.
+"""Run inference with the multimodal retrieval agent.
 
 Usage examples
 --------------
@@ -23,7 +23,7 @@ Switch to the MoE 30B-A3B variant::
         --data-path /data/fvqa_train.parquet \
         --output-dir ./outputs/fvqa_train_30b_a3b
 
-The model registry is defined in ``opensearch_infer/config.py``. All
+The model registry is defined in ``agent_runtime/config.py``. All
 default values pull from environment variables so the codebase is safe
 to open-source.
 """
@@ -41,14 +41,14 @@ from typing import Optional
 
 import pandas as pd
 
-from opensearch_infer import config, pipeline
-from opensearch_infer.runners import InferenceConfig, build_runner
+from agent_runtime import config, pipeline
+from agent_runtime.runners import InferenceConfig, build_runner
 
 
 def _build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "OpenSearch-VL Visual Investigation Agent. Supported tools: "
+            "Multimodal Retrieval Agent. Supported tools: "
             "web_search, text_search, image_search, crop, layout_parsing, "
             "perspective_correct, super_resolution, sharpen."
         )

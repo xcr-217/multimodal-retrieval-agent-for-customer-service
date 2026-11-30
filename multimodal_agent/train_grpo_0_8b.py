@@ -18,9 +18,9 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from eval_with_gpt4o import APP_ID, APP_KEY, LOCAL_JUDGE, extract_boxed_content, judge_common
-from opensearch_infer import config, pipeline, tools
-from opensearch_infer.runners import InferenceConfig, Qwen3VLRunner
+from evaluate import APP_ID, APP_KEY, LOCAL_JUDGE, extract_boxed_content, judge_common
+from agent_runtime import config, pipeline, tools
+from agent_runtime.runners import InferenceConfig, Qwen3VLRunner
 
 
 RESPONSE_RE = re.compile(r"<response>(.*?)</response>", re.DOTALL)

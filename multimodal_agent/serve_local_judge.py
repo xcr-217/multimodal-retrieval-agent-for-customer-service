@@ -1,4 +1,4 @@
-"""Serve a local text judge for OpenSearch-VL's chat-completions clients."""
+"""Serve a local text judge for the multimodal agent."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def create_app(model_path: Path, device: str) -> FastAPI:
     if pad_token_id is None:
         pad_token_id = tokenizer.eos_token_id
     generation_lock = Lock()
-    app = FastAPI(title="OpenSearch-VL Local Judge")
+    app = FastAPI(title="Multimodal Agent Local Judge")
 
     @app.get("/health")
     def health() -> dict:

@@ -1,4 +1,4 @@
-"""OpenSearch-VL inference package.
+"""Multimodal agent inference runtime.
 
 Modular runtime that drives a Visual Investigation Agent over the
 FVQA-style benchmarks. The package is split into:

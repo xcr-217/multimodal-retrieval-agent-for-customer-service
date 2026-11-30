@@ -1,21 +1,20 @@
-# OpenSearch-VL Inference
+# Multimodal Agent Runtime
 
-A modular Python package that drives the **Visual Investigation Agent**
-across three Qwen3-VL checkpoints (8B, 32B and 30B-A3B MoE) and an
-optional Claude Opus 4.5 backend. The same agent loop, tool definitions
-and search/visual utilities are shared across all four backends; the
-specific model is selected via a single `--model` flag.
+The runtime handles multimodal input, tool dispatch, and trajectory generation.
+Use the [project README](../README.md) for the Qwen3.5-0.8B training and evaluation
+workflow. Inference also supports the registry's Qwen3-VL and Claude backends.
 
 ## Layout
 
 ```
-opensearch_vl/
-|-- run_infer.py              # Unified entrypoint (--model 8b|32b|30b-a3b|claude)
+multimodal_agent/
+|-- run_infer.py              # Inference entrypoint (--model 0.8b|8b|32b|30b-a3b|claude)
 |-- run_infer.sh              # Convenience wrapper that reads env variables
 |-- run_eval.sh               # Judge harness for BC-VL / HLE / VDR-Bench
-|-- eval_with_gpt4o.py        # GPT-4o judge implementation
-|-- .env.example              # Environment variables consumed by everything below
-`-- opensearch_infer/
+|-- evaluate.py               # Local or remote judge and exact-match evaluation
+|-- train_grpo_0_8b.py         # Single-GPU LoRA GRPO
+|-- serve_local_judge.py      # Loopback judge service
+`-- agent_runtime/
     |-- __init__.py
     |-- config.py             # Env-driven settings + model registry
     |-- prompts.py            # System prompt for the Visual Investigation Agent
@@ -43,13 +42,13 @@ opensearch_vl/
    `perspective_correct`, `super_resolution` or `sharpen`. Everything
    else degrades gracefully when an optional dependency is missing.
 
-2. Copy `.env.example` to a private location and fill in the entries
+2. Copy the [repository environment template](../.env.example) to a private location and fill in the entries
    that apply to your deployment:
 
    ```bash
-   cp .env.example ~/.opensearch-vl.env
-   editor ~/.opensearch-vl.env
-   source ~/.opensearch-vl.env
+   cp ../.env.example ~/.multimodal-agent.env
+   editor ~/.multimodal-agent.env
+   source ~/.multimodal-agent.env
    ```
 
    At minimum the runtime needs:
@@ -111,7 +110,7 @@ opensearch_vl/
 ## Tooling
 
 The agent has access to the following tools (defined in
-`opensearch_infer/tools.py` and dispatched by `execute_tool`):
+`agent_runtime/tools.py` and dispatched by `execute_tool`):
 
 | Tool                    | Description |
 |-------------------------|-------------|
@@ -131,11 +130,11 @@ tool to call into your own backend; otherwise it returns a clean error.
 ## Extending
 
 - **Add a new model** by registering a `ModelSpec` in
-  `opensearch_infer/config.py` and (if needed) extending `runners.py`.
+  `agent_runtime/config.py` and (if needed) extending `runners.py`.
 - **Add a new tool** by extending `get_tools_definition`, the
-  `_FALLBACK_TAGS` table and `execute_tool` in `opensearch_infer/tools.py`.
+  `_FALLBACK_TAGS` table and `execute_tool` in `agent_runtime/tools.py`.
 - **Swap the search backend** by editing
-  `opensearch_infer/search.py`. All upstream calls go through that
+  `agent_runtime/search.py`. All upstream calls go through that
   module so models / agents are unaffected.
 
 The package has no internal hostnames, credentials or storage paths

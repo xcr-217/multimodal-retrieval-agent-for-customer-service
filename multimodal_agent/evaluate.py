@@ -404,7 +404,7 @@ def run_eval(traj_dir: str, benchmark: str, max_workers: int = 4,
 # ======================== Main ========================
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Evaluate saved OpenSearch-VL trajectories")
+    parser = argparse.ArgumentParser(description="Evaluate saved multimodal agent trajectories")
     parser.add_argument("--traj_dir", type=str, required=True,
                         help="Directory containing trajectory JSON files")
     parser.add_argument("--benchmark", type=str, required=True,

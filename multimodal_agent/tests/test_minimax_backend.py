@@ -10,11 +10,11 @@ import sys
 import unittest
 from unittest import mock
 
-# Make ``import opensearch_infer`` work regardless of the current directory.
+# Make ``import agent_runtime`` work regardless of the current directory.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from opensearch_infer import auth, config, messages
-from opensearch_infer.runners import (
+from agent_runtime import auth, config, messages
+from agent_runtime.runners import (
     InferenceConfig,
     MiniMaxRunner,
     build_runner,

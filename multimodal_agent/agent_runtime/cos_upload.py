@@ -34,7 +34,7 @@ def _candidate_paths() -> List[str]:
 
     candidates: List[str] = []
     here = os.path.dirname(os.path.abspath(__file__))
-    candidates.append(os.path.dirname(here))  # parent of opensearch_infer/
+    candidates.append(os.path.dirname(here))  # parent of agent_runtime/
     candidates.append(here)
     if config.COS_UPLOAD_PATHS:
         for entry in config.COS_UPLOAD_PATHS.split(":"):

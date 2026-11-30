@@ -1,0 +1,43 @@
+### model
+model_name_or_path:   # 你的基座路径模型
+image_max_pixels: 262144   # 单图最大像素(512x512)，OOM 时调小
+video_max_pixels: 16384    # 单视频最大像素
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full              # 全参数微调
+freeze_vision_tower: false         # true=冻结视觉模型，省显存
+freeze_multi_modal_projector: false
+deepspeed: examples/deepspeed/ds_z2_config.json  # ZeRO-2，OOM 可换 ZeRO-3
+
+### dataset
+dataset: new_fvqa_agent_sft,palace_agent_sft,webqa_agent_sft,livevqa_agent_sft,wikiart_agent_sft,wiki_zh_agent_sft,wiki_en_agent_sft
+dataset_dir: data
+template: qwen3_vl
+cutoff_len: 32000          # 单样本最大 token 数，OOM 时优先改为 16384 或 8192
+overwrite_cache: false
+preprocessing_num_workers: 16
+dataloader_num_workers: 0
+
+### output
+output_dir: saves/qwen3_vl_2b/full/sft_data_v1  # RL 脚本 MODEL_PATH 指向此处 checkpoint
+logging_steps: 5
+save_steps: 100            # 保存间隔，影响 RL 可用 checkpoint 步数
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: wandb
+
+### train — OOM 时优先调小 cutoff_len、调大 gradient_accumulation_steps
+per_device_train_batch_size: 1   # 每卡 batch，已是 1 难再降
+gradient_accumulation_steps: 4   # 梯度累积，增大可在保持有效 batch 的同时省显存
+gradient_checkpointing: true     # 重算激活值，省显存
+learning_rate: 1.0e-5            # SFT 学习率，RL 通常用 1e-6
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 600
+resume_from_checkpoint: false

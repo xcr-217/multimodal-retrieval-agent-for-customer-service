@@ -1,0 +1,34 @@
+model_name_or_path: /root/autodl-tmp/models/Qwen3.5-0.8B
+image_max_pixels: 262144
+flash_attn: sdpa
+
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_target: all
+freeze_vision_tower: true
+freeze_multi_modal_projector: true
+
+dataset: new_fvqa_agent_sft,palace_agent_sft,webqa_agent_sft,livevqa_agent_sft,wikiart_agent_sft,wiki_en_agent_sft,wiki_zh_agent_sft
+dataset_dir: data
+template: qwen3_5
+cutoff_len: 16384
+drop_truncated_media: true
+preprocessing_num_workers: 1
+dataloader_num_workers: 0
+
+output_dir: /root/autodl-tmp/outputs/qwen3.5-0.8b-sft
+logging_steps: 10
+save_strategy: 'no'
+save_only_model: true
+report_to: none
+
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+learning_rate: 5.0e-5
+num_train_epochs: 1
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
